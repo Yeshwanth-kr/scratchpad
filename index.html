@@ -2,9 +2,60 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ScratchPad</title>
+    <title>ScratchPad — Fast Browser-Based Notes &amp; Text Scratchpad</title>
+    <meta
+      name="description"
+      content="Lightweight, distraction-free browser scratchpad built with React and TypeScript for quick notes, snippets, and persistent local drafts."
+    />
+    <meta name="author" content="V Yeshwanth Krishna" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://scratchpad.yeshwanth.net/" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://scratchpad.yeshwanth.net/" />
+    <meta
+      property="og:title"
+      content="ScratchPad — Fast Browser-Based Notes &amp; Text Scratchpad"
+    />
+    <meta
+      property="og:description"
+      content="Lightweight, distraction-free browser scratchpad for quick notes, snippets, and persistent local drafts."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="ScratchPad — Fast Browser-Based Notes &amp; Text Scratchpad"
+    />
+    <meta
+      name="twitter:description"
+      content="Lightweight, distraction-free browser scratchpad for quick notes and persistent local drafts."
+    />
+
+    <!-- Icon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ScratchPad",
+        "url": "https://scratchpad.yeshwanth.net/",
+        "description": "Lightweight, browser-based scratchpad for quick notes, text snippets, and persistent local drafts.",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any",
+        "author": {
+          "@type": "Person",
+          "name": "V Yeshwanth Krishna",
+          "url": "https://yeshwanth.net/"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

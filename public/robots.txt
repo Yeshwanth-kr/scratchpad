@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scratchpad.yeshwanth.net/sitemap.xml
