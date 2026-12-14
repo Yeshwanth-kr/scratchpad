@@ -34,7 +34,7 @@ jobs:
           vercel-version: latest
 
       - name: Lighthouse CI
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           urls: 'https://scratchpad.yeshwanth.net'
           uploadArtifacts: true
