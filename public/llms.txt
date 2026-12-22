@@ -1,0 +1,14 @@
+# ScratchPad
+
+> Interactive browser-based whiteboard and vector drawing app built with React, TypeScript, and Vite.
+
+## Key Links
+- [Live App](https://scratchpad.yeshwanth.net/)
+- [Source Code](https://github.com/Yeshwanth-kr/scratchpad)
+- [Author Portfolio](https://yeshwanth.net/)
+- [ARD Manifest](https://scratchpad.yeshwanth.net/.well-known/ard.json)
+
+## Features
+- Draw and manipulate lines, rectangles, freehand pencil strokes, and text
+- Undo/redo history and element resizing/selection
+- Client-side React + TypeScript canvas bundled with Vite

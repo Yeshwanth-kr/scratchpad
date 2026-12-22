@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:scratchpad.yeshwanth.net:llms",
+      "displayName": "ScratchPad Documentation (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://scratchpad.yeshwanth.net/llms.txt",
+      "representativeQueries": [
+        "What is ScratchPad?",
+        "Where is the live drawing app demo?",
+        "Where is the source code for scratchpad.yeshwanth.net?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.github
+cypress/downloads
+*.zip
+README.md
+LICENSE
+vercel.json
