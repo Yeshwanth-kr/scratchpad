@@ -1,5 +1,6 @@
 import {
   MouseEvent,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -40,7 +41,10 @@ export default function App() {
   const [tool, setTool] = useState<ToolsType>(initialTool);
   const [selectedElement, setSelectedElement] = useState<ElementType | null>();
   const [scale, setScale] = useState(1);
-  const [scaleOffset, setScaleOffset] = useState({ x: 0, y: 0 });
+  const scaleOffset = {
+    x: (window.innerWidth * (scale - 1)) / 2,
+    y: (window.innerHeight * (scale - 1)) / 2,
+  };
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const pressedKeys = usePressedKeys();
 
@@ -51,16 +55,10 @@ export default function App() {
 
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    const scaledWidth = canvas.width * scale;
-    const scaledHeight = canvas.height * scale;
-    const scaleOffsetX = (scaledWidth - canvas.width) / 2;
-    const scaleOffsetY = (scaledHeight - canvas.height) / 2;
-    setScaleOffset({ x: scaleOffsetX, y: scaleOffsetY });
-
     context.save();
     context.translate(
-      panOffset.x * scale - scaleOffsetX,
-      panOffset.y * scale - scaleOffsetY
+      panOffset.x * scale - scaleOffset.x,
+      panOffset.y * scale - scaleOffset.y
     );
     context.scale(scale, scale);
 
@@ -74,7 +72,15 @@ export default function App() {
       drawElement(roughCanvas, context, element);
     });
     context.restore();
-  }, [elements, action, selectedElement, panOffset, scale]);
+  }, [
+    elements,
+    action,
+    selectedElement,
+    panOffset,
+    scale,
+    scaleOffset.x,
+    scaleOffset.y,
+  ]);
 
   useEffect(() => {
     const undoRedoFunction = (event: KeyboardEvent) => {
@@ -97,6 +103,10 @@ export default function App() {
     };
   }, [undo, redo]);
 
+  const onZoom = useCallback((delta: number) => {
+    setScale((prevState) => Math.min(Math.max(prevState + delta, 0.1), 20));
+  }, []);
+
   useEffect(() => {
     const panOrZoomFunction = (event: WheelEvent) => {
       if (pressedKeys.has("Meta") || pressedKeys.has("Control")) {
@@ -113,7 +123,7 @@ export default function App() {
     return () => {
       document.removeEventListener("wheel", panOrZoomFunction);
     };
-  }, [pressedKeys]);
+  }, [pressedKeys, onZoom]);
 
   useEffect(() => {
     const textArea = textAreaRef.current;
@@ -375,10 +385,6 @@ export default function App() {
     } else {
       console.error("No element selected when handleBlur was called");
     }
-  };
-
-  const onZoom = (delta: number) => {
-    setScale((prevState) => Math.min(Math.max(prevState + delta, 0.1), 20));
   };
 
   return (
